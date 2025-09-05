@@ -10,8 +10,8 @@ if ! command -v docker &> /dev/null; then
 fi
 
 echo "Adding current user to docker group..."
+sudo groupadd docker || true
 sudo usermod -aG docker $USER
-newgrp docker
 
 echo "Building Docker image..."
 docker build -t kmake-image .

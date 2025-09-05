@@ -4,6 +4,7 @@ ENV ARCH=arm64
 ENV CROSS_COMPILE=aarch64-linux-gnu-
 
 COPY generate_boot_bins.sh /usr/bin
+COPY make_kernel_image.sh /usr/bin
 
 RUN apt-get update && \
     apt-get install -y build-essential git clang-15 lld-15 flex bison bc libssl-dev curl kmod systemd-ukify rsync mtools dosfstools lavacli u-boot-tools b4 && \
